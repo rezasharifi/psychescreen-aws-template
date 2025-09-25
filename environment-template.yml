@@ -1,0 +1,54 @@
+# PsycheScreen Environment Variables Template
+# Copy these variables to your AWS Amplify Console Environment Variables section
+
+# =============================================================================
+# API CONFIGURATION
+# =============================================================================
+API_BASE_URL: "https://your-api-gateway.amazonaws.com/Prod/register"
+API_TIMEOUT: "30000"
+API_RETRY_ATTEMPTS: "3"
+
+# =============================================================================
+# TWILIO CONFIGURATION
+# =============================================================================
+# Replace with your actual Twilio credentials
+TWILIO_ACCOUNT_SID: "ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+TWILIO_VERIFY_SERVICE_SID: "VAxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+TWILIO_VERIFICATION_API_URL: "https://your-verification-api.amazonaws.com/Prod/send-verification"
+
+# =============================================================================
+# DASHBOARD CONFIGURATION
+# =============================================================================
+DASHBOARD_REFRESH_INTERVAL: "30000"
+DASHBOARD_CHART_ANIMATION_DURATION: "1000"
+DASHBOARD_DEFAULT_TIME_RANGE: "3m"
+
+# =============================================================================
+# PATIENT DATA CONFIGURATION
+# =============================================================================
+PATIENT_DEFAULT_ID: "sarah_chen"
+PATIENT_DATA_UPDATE_FREQUENCY: "60000"
+
+# =============================================================================
+# UI CONFIGURATION
+# =============================================================================
+UI_THEME: "light"
+UI_LANGUAGE: "en"
+UI_TIMEZONE: "UTC"
+
+# =============================================================================
+# DEPLOYMENT CONFIGURATION (Optional)
+# =============================================================================
+# These are automatically set by AWS Amplify
+# AWS_BRANCH: "main"
+# AWS_COMMIT_ID: "auto-generated"
+# AWS_JOB_ID: "auto-generated"
+# AWS_APP_ID: "auto-generated"
+
+# =============================================================================
+# CUSTOM CONFIGURATION (Optional)
+# =============================================================================
+# Add any custom environment variables here
+# CUSTOM_FEATURE_FLAG: "enabled"
+# ANALYTICS_ID: "your-analytics-id"
+# SENTRY_DSN: "your-sentry-dsn"

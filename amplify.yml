@@ -1,0 +1,127 @@
+version: 1
+applications:
+  - appRoot: .
+    frontend:
+      phases:
+        preBuild:
+          commands:
+            - echo "Starting PsycheScreen deployment..."
+            - echo "Environment: $AWS_BRANCH"
+            - echo "API Base URL: $API_BASE_URL"
+            - echo "Twilio Account SID: $TWILIO_ACCOUNT_SID"
+            - echo "Dashboard Refresh Interval: $DASHBOARD_REFRESH_INTERVAL"
+            - echo "Patient Default ID: $PATIENT_DEFAULT_ID"
+            - echo "UI Theme: $UI_THEME"
+            - echo "UI Language: $UI_LANGUAGE"
+            - echo "UI Timezone: $UI_TIMEZONE"
+            # Create environment-specific config file
+            - |
+              cat > config.yaml << EOF
+              # Application Configuration
+              api:
+                base_url: "$API_BASE_URL"
+                timeout: ${API_TIMEOUT:-30000}
+                retry_attempts: ${API_RETRY_ATTEMPTS:-3}
+              
+              # Twilio Configuration
+              twilio:
+                account_sid: "$TWILIO_ACCOUNT_SID"
+                verify_service_sid: "$TWILIO_VERIFY_SERVICE_SID"
+                verification_api_url: "$TWILIO_VERIFICATION_API_URL"
+              
+              # Dashboard Configuration
+              dashboard:
+                refresh_interval: ${DASHBOARD_REFRESH_INTERVAL:-30000}
+                chart_animation_duration: ${DASHBOARD_CHART_ANIMATION_DURATION:-1000}
+                default_time_range: "${DASHBOARD_DEFAULT_TIME_RANGE:-3m}"
+              
+              # Patient Data Configuration
+              patient:
+                default_patient_id: "${PATIENT_DEFAULT_ID:-sarah_chen}"
+                data_update_frequency: ${PATIENT_DATA_UPDATE_FREQUENCY:-60000}
+              
+              # UI Configuration
+              ui:
+                theme: "${UI_THEME:-light}"
+                language: "${UI_LANGUAGE:-en}"
+                timezone: "${UI_TIMEZONE:-UTC}"
+              EOF
+            - echo "Generated config.yaml with environment variables"
+            - cat config.yaml
+        build:
+          commands:
+            - echo "Building PsycheScreen website..."
+            # Copy website files from the main repository
+            # This assumes the main repository is accessible
+            - |
+              if [ -d "../psychescreen-website" ]; then
+                echo "Copying files from main repository..."
+                cp -r ../psychescreen-website/* .
+                cp -r ../psychescreen-website/.[^.]* . 2>/dev/null || true
+              else
+                echo "Main repository not found. Using template files."
+                # Create basic website structure if main repo not available
+                mkdir -p dashboard
+                # You would typically clone or reference the main repo here
+              fi
+            # Ensure config.yaml is in place with environment variables
+            - |
+              cat > config.yaml << EOF
+              # Application Configuration
+              api:
+                base_url: "$API_BASE_URL"
+                timeout: ${API_TIMEOUT:-30000}
+                retry_attempts: ${API_RETRY_ATTEMPTS:-3}
+              
+              # Twilio Configuration
+              twilio:
+                account_sid: "$TWILIO_ACCOUNT_SID"
+                verify_service_sid: "$TWILIO_VERIFY_SERVICE_SID"
+                verification_api_url: "$TWILIO_VERIFICATION_API_URL"
+              
+              # Dashboard Configuration
+              dashboard:
+                refresh_interval: ${DASHBOARD_REFRESH_INTERVAL:-30000}
+                chart_animation_duration: ${DASHBOARD_CHART_ANIMATION_DURATION:-1000}
+                default_time_range: "${DASHBOARD_DEFAULT_TIME_RANGE:-3m}"
+              
+              # Patient Data Configuration
+              patient:
+                default_patient_id: "${PATIENT_DEFAULT_ID:-sarah_chen}"
+                data_update_frequency: ${PATIENT_DATA_UPDATE_FREQUENCY:-60000}
+              
+              # UI Configuration
+              ui:
+                theme: "${UI_THEME:-light}"
+                language: "${UI_LANGUAGE:-en}"
+                timezone: "${UI_TIMEZONE:-UTC}"
+              EOF
+            - echo "Final config.yaml:"
+            - cat config.yaml
+            - echo "Build completed successfully"
+        postBuild:
+          commands:
+            - echo "Post-build steps..."
+            - echo "Listing built files:"
+            - ls -la
+            - echo "Verifying config.yaml exists:"
+            - test -f config.yaml && echo "✅ config.yaml found" || echo "❌ config.yaml missing"
+            - echo "Build process completed"
+      artifacts:
+        baseDirectory: .
+        files:
+          - '**/*'
+      cache:
+        paths:
+          - node_modules/**/*
+          - .git/**/*
+  - appRoot: .
+    frontend:
+      phases:
+        preBuild:
+          commands:
+            - echo "Alternative build configuration for direct deployment"
+        build:
+          commands:
+            - echo "Direct deployment build"
+            # This section is for direct deployment without main repo dependency
